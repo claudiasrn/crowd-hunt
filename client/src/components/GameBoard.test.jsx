@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import userEvent from "@testing-library/user-event";
 import GameBoard from "./GameBoard";
 import { startGame, submitGuess } from "../api";
@@ -11,12 +12,12 @@ vi.mock("../api", () => ({
 	getScores: vi.fn(),
 }));
 
-const IMAGE_ID = 1;
+const SLUG = "front-row";
 const IMAGE_ALT = "A large crowd of spectators at a race";
 
 const GAME = {
 	gameId: "game-1",
-	image: { url: "/images/test.jpg" },
+	image: { id: 1, url: "/images/test.jpg" },
 	targets: [
 		{ id: 1, name: "yellow-cap", thumbnail: "/images/targets/yellow-cap.jpg" },
 		{ id: 2, name: "big-curls", thumbnail: "/images/targets/big-curls.jpg" },
@@ -28,12 +29,16 @@ const GAME = {
 	],
 };
 
+function renderWithRouter(ui) {
+	return render(<MemoryRouter>{ui}</MemoryRouter>);
+}
+
 function getMenuButton(name = "yellow-cap") {
 	return screen.queryByRole("button", { name });
 }
 
 async function renderBoard() {
-	render(<GameBoard imageId={IMAGE_ID} onPlayAgain={() => {}} onChangeImage={() => {}} />);
+	renderWithRouter(<GameBoard slug={SLUG} onPlayAgain={() => {}} />);
 	return screen.findByAltText(IMAGE_ALT);
 }
 
@@ -57,12 +62,12 @@ describe("GameBoard: loading", () => {
 	it("starts a game on mount and shows the image", async () => {
 		await renderBoard();
 		expect(startGame).toHaveBeenCalledTimes(1);
-		expect(startGame).toHaveBeenCalledWith(IMAGE_ID);
+		expect(startGame).toHaveBeenCalledWith(SLUG);
 	});
 
 	it("shows an error if the game can't start", async () => {
 		startGame.mockRejectedValue(new Error("Server down"));
-		render(<GameBoard imageId={IMAGE_ID} onPlayAgain={() => {}} onChangeImage={() => {}} />);
+		renderWithRouter(<GameBoard slug={SLUG} onPlayAgain={() => {}} />);
 
 		expect(
 			await screen.findByText("Couldn't start the game: Server down"),
@@ -109,9 +114,9 @@ describe("GameBoard: target box", () => {
 
 	it("closes the menu when clicking outside the board", async () => {
 		const user = userEvent.setup();
-		render(
+		renderWithRouter(
 			<>
-				<GameBoard imageId={IMAGE_ID} onPlayAgain={() => {}} onChangeImage={() => {}} />
+				<GameBoard slug={SLUG} onPlayAgain={() => {}} />
 				<button type="button">Outside</button>
 			</>,
 		);

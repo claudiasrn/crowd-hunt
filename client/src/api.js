@@ -19,10 +19,10 @@ async function request(path, options = {}) {
 	return data;
 }
 
-export function startGame(imageId) {
+export function startGame(slug) {
 	return request("/games", {
 		method: "POST",
-		body: JSON.stringify({ imageId }),
+		body: JSON.stringify({ slug }),
 	});
 }
 

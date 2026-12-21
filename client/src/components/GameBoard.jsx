@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { Link } from "react-router";
 import { getRelativeCoords } from "../utils/coords";
 import { startGame, submitGuess } from "../api";
 import TargetBox from "./TargetBox";
@@ -12,7 +13,7 @@ import Leaderboard from "./Leaderboard";
 
 const FEEDBACK_MS = 2000;
 
-function GameBoard({ imageId, onPlayAgain, onChangeImage }) {
+function GameBoard({ slug, onPlayAgain }) {
 	const [game, setGame] = useState(null);
 	const [error, setError] = useState(null);
 	const [target, setTarget] = useState(null);
@@ -30,7 +31,7 @@ function GameBoard({ imageId, onPlayAgain, onChangeImage }) {
 		if (hasStarted.current) return;
 		hasStarted.current = true;
 
-		startGame(imageId)
+		startGame(slug)
 			.then((data) => {
 				setGame(data);
 				setStartTime(Date.now());
@@ -126,13 +127,11 @@ function GameBoard({ imageId, onPlayAgain, onChangeImage }) {
 					<p>
 						Saved {savedName}'s time of {formatTime(finishedTime)}
 					</p>
-					<Leaderboard imageId={imageId} currentGameId={game.gameId} />
+					<Leaderboard imageId={game.image.id} currentGameId={game.gameId} />
 					<button type="button" onClick={onPlayAgain}>
 						Play again
 					</button>
-					<button type="button" onClick={onChangeImage}>
-						Choose another crowd
-					</button>
+					<Link to="/">Choose another crowd</Link>
 				</>
 			)}
 

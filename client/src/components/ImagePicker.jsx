@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router";
 import { getImages } from "../api";
 
-function ImagePicker({ onSelect }) {
+function ImagePicker() {
 	const [images, setImages] = useState(null);
 	const [error, setError] = useState(null);
 
@@ -20,10 +21,10 @@ function ImagePicker({ onSelect }) {
 			<ul>
 				{images.map((image) => (
 					<li key={image.id}>
-						<button type="button" onClick={() => onSelect(image)}>
+						<Link to={`/play/${image.slug}`}>
 							<img src={image.url} alt="" width="300" />
 							{image.name}
-						</button>
+						</Link>
 					</li>
 				))}
 			</ul>

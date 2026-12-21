@@ -1,22 +1,15 @@
-import { useState } from "react";
+import { Routes, Route } from "react-router";
 import ImagePicker from "./components/ImagePicker";
-import GameBoard from "./components/GameBoard";
+import PlayPage from "./components/PlayPage";
+import NotFound from "./components/NotFound";
 
 function App() {
-	const [image, setImage] = useState(null);
-	const [round, setRound] = useState(0);
-
-	if (!image) {
-		return <ImagePicker onSelect={setImage} />;
-	}
-
 	return (
-		<GameBoard
-			key={round}
-			imageId={image.id}
-			onPlayAgain={() => setRound((r) => r + 1)}
-			onChangeImage={() => setImage(null)}
-		/>
+		<Routes>
+			<Route path="/" element={<ImagePicker />} />
+			<Route path="/play/:slug" element={<PlayPage />} />
+			<Route path="*" element={<NotFound />} />
+		</Routes>
 	);
 }
 
