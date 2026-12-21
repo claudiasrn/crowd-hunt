@@ -200,6 +200,29 @@ describe("full game flow", () => {
 	});
 });
 
+describe("GET /images/:id/scores", () => {
+	test("returns the 10 fastest named games, fastest first", async () => {
+		const start = new Date("2026-01-01T00:00:00Z");
+		const seconds = [50, 12, 30, 5, 44, 21, 9, 60, 17, 3, 38, 26];
+
+		for (const [i, s] of seconds.entries()) {
+			await prisma.game.create({
+				data: {
+					imageId: image.id,
+					playerName: `Player ${i}`,
+					startedAt: start,
+					endedAt: new Date(start.getTime() + s * 1000),
+				},
+			});
+		}
+
+		const res = await request(app).get(`/images/${image.id}/scores`).expect(200);
+		const times = res.body.scores.map((score) => score.timeMs / 1000);
+
+		expect(times).toEqual([3, 5, 9, 12, 17, 21, 26, 30, 38, 44]);
+	});
+});
+
 describe("GET /images", () => {
 	test("lists images without their characters", async () => {
 		const res = await request(app).get("/images").expect(200);

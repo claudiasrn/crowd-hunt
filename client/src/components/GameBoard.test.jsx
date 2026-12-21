@@ -175,6 +175,36 @@ describe("GameBoard: guessing", () => {
 		expect(getMenuButton("big-curls")).toBeInTheDocument();
 	});
 
+	it("shows the error message when a guess request fails", async () => {
+		const user = userEvent.setup();
+		submitGuess.mockRejectedValue(new Error("Game already finished"));
+		const image = await renderBoard();
+
+		clickImageCenter(image);
+		await user.click(screen.getByRole("button", { name: "yellow-cap" }));
+
+		expect(await screen.findByText("Game already finished")).toBeInTheDocument();
+	});
+
+	it("ignores clicks on the image once the game is finished", async () => {
+		const user = userEvent.setup();
+		submitGuess.mockResolvedValue({
+			correct: true,
+			location: { x: 0.5, y: 0.5 },
+			finished: true,
+			timeMs: 12345,
+		});
+		const image = await renderBoard();
+
+		clickImageCenter(image);
+		await user.click(screen.getByRole("button", { name: "yellow-cap" }));
+		await screen.findByText("Your time: 12.3s");
+
+		fireEvent.click(image, { clientX: 400, clientY: 300 });
+
+		expect(getMenuButton("big-curls")).not.toBeInTheDocument();
+	});
+
 	it("opens the score modal with the server's time when finished", async () => {
 		const user = userEvent.setup();
 		submitGuess.mockResolvedValue({
