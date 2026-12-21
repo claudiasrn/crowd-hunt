@@ -43,3 +43,7 @@ export function submitName(gameId, name) {
 export function getScores(imageId) {
 	return request(`/images/${imageId}/scores`);
 }
+
+export function getImages() {
+	return request("/images");
+}

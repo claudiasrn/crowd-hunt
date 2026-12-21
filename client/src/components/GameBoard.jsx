@@ -10,11 +10,9 @@ import ScoreModal from "./ScoreModal";
 import { formatTime } from "../utils/formatTime";
 import Leaderboard from "./Leaderboard";
 
-// Temporary until the image picker exists.
-const IMAGE_ID = 1;
 const FEEDBACK_MS = 2000;
 
-function GameBoard({ onPlayAgain }) {
+function GameBoard({ imageId, onPlayAgain, onChangeImage }) {
 	const [game, setGame] = useState(null);
 	const [error, setError] = useState(null);
 	const [target, setTarget] = useState(null);
@@ -32,7 +30,7 @@ function GameBoard({ onPlayAgain }) {
 		if (hasStarted.current) return;
 		hasStarted.current = true;
 
-		startGame(IMAGE_ID)
+		startGame(imageId)
 			.then((data) => {
 				setGame(data);
 				setStartTime(Date.now());
@@ -128,9 +126,12 @@ function GameBoard({ onPlayAgain }) {
 					<p>
 						Saved {savedName}'s time of {formatTime(finishedTime)}
 					</p>
-					<Leaderboard imageId={IMAGE_ID} currentGameId={game.gameId} />
+					<Leaderboard imageId={imageId} currentGameId={game.gameId} />
 					<button type="button" onClick={onPlayAgain}>
 						Play again
+					</button>
+					<button type="button" onClick={onChangeImage}>
+						Choose another crowd
 					</button>
 				</>
 			)}

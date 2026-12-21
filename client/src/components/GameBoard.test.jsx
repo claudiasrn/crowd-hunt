@@ -11,6 +11,7 @@ vi.mock("../api", () => ({
 	getScores: vi.fn(),
 }));
 
+const IMAGE_ID = 1;
 const IMAGE_ALT = "A large crowd of spectators at a race";
 
 const GAME = {
@@ -32,7 +33,7 @@ function getMenuButton(name = "yellow-cap") {
 }
 
 async function renderBoard() {
-	render(<GameBoard onPlayAgain={() => {}} />);
+	render(<GameBoard imageId={IMAGE_ID} onPlayAgain={() => {}} onChangeImage={() => {}} />);
 	return screen.findByAltText(IMAGE_ALT);
 }
 
@@ -56,11 +57,12 @@ describe("GameBoard: loading", () => {
 	it("starts a game on mount and shows the image", async () => {
 		await renderBoard();
 		expect(startGame).toHaveBeenCalledTimes(1);
+		expect(startGame).toHaveBeenCalledWith(IMAGE_ID);
 	});
 
 	it("shows an error if the game can't start", async () => {
 		startGame.mockRejectedValue(new Error("Server down"));
-		render(<GameBoard onPlayAgain={() => {}} />);
+		render(<GameBoard imageId={IMAGE_ID} onPlayAgain={() => {}} onChangeImage={() => {}} />);
 
 		expect(
 			await screen.findByText("Couldn't start the game: Server down"),
@@ -109,7 +111,7 @@ describe("GameBoard: target box", () => {
 		const user = userEvent.setup();
 		render(
 			<>
-				<GameBoard onPlayAgain={() => {}} />
+				<GameBoard imageId={IMAGE_ID} onPlayAgain={() => {}} onChangeImage={() => {}} />
 				<button type="button">Outside</button>
 			</>,
 		);
