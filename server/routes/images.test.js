@@ -32,14 +32,28 @@ describe("GET /images", () => {
 			{ id: 2, name: "Grandstand", slug: "grandstand", url: "/images/grandstand.jpg" },
 		];
 		prisma.image.findMany.mockResolvedValue(images);
+		prisma.game.findMany.mockResolvedValue([
+			{
+				imageId: 1,
+				playerName: "Claudia",
+				startedAt: new Date("2026-01-01T00:00:00Z"),
+				endedAt: new Date("2026-01-01T00:00:12Z"),
+			},
+		]);
 
 		const res = await request(app).get("/images").expect(200);
 
-		expect(res.body).toEqual({ images });
+		expect(res.body).toEqual({
+			images: [
+				{ ...images[0], bestScore: { playerName: "Claudia", timeMs: 12000 } },
+				{ ...images[1], bestScore: null },
+			],
+		});
 	});
 
 	test("only selects the fields the picker needs", async () => {
 		prisma.image.findMany.mockResolvedValue([]);
+		prisma.game.findMany.mockResolvedValue([]);
 
 		await request(app).get("/images").expect(200);
 

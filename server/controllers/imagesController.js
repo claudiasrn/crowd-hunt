@@ -1,5 +1,6 @@
 import { param, validationResult } from "express-validator";
 import { prisma } from "../db/prisma.js";
+import { bestScoresByImage } from "../utils/bestScores.js";
 
 const LEADERBOARD_SIZE = 10;
 
@@ -59,10 +60,23 @@ export const getScores = [
 ];
 
 export async function listImages(req, res) {
-	const images = await prisma.image.findMany({
-		select: { id: true, name: true, slug: true, url: true },
-		orderBy: { id: "asc" },
-	});
+	const [images, finishedGames] = await Promise.all([
+		prisma.image.findMany({
+			select: { id: true, name: true, slug: true, url: true },
+			orderBy: { id: "asc" },
+		}),
+		prisma.game.findMany({
+			where: { endedAt: { not: null }, playerName: { not: null } },
+			select: { imageId: true, playerName: true, startedAt: true, endedAt: true },
+		}),
+	]);
 
-	res.json({ images });
+	const best = bestScoresByImage(finishedGames);
+
+	res.json({
+		images: images.map((image) => ({
+			...image,
+			bestScore: best.get(image.id) ?? null,
+		})),
+	});
 }

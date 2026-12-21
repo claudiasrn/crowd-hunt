@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
 import { getImages } from "../api";
+import { formatTime } from "../utils/formatTime";
 
 function ImagePicker() {
 	const [images, setImages] = useState(null);
@@ -25,6 +26,11 @@ function ImagePicker() {
 							<img src={image.url} alt="" width="300" />
 							{image.name}
 						</Link>
+						<p>
+							{image.bestScore
+								? `Best: ${image.bestScore.playerName}, ${formatTime(image.bestScore.timeMs)}`
+								: "No scores yet"}
+						</p>
 					</li>
 				))}
 			</ul>

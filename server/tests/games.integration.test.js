@@ -205,7 +205,30 @@ describe("GET /images", () => {
 		const res = await request(app).get("/images").expect(200);
 
 		expect(res.body.images).toEqual([
-			{ id: image.id, name: "Test Image", slug: "test-image", url: "/images/test.jpg" },
+			{
+				id: image.id,
+				name: "Test Image",
+				slug: "test-image",
+				url: "/images/test.jpg",
+				bestScore: null,
+			},
 		]);
+	});
+
+	test("includes the fastest named score per image", async () => {
+		const game = await startGame();
+		const last = await findAll(game);
+		await request(app)
+			.patch(`/games/${game.gameId}`)
+			.send({ name: "Claudia" })
+			.expect(200);
+		await findAll(await startGame()); // finished but unnamed: ignored
+
+		const res = await request(app).get("/images").expect(200);
+
+		expect(res.body.images[0].bestScore).toEqual({
+			playerName: "Claudia",
+			timeMs: last.body.timeMs,
+		});
 	});
 });
