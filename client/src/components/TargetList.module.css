@@ -1,0 +1,22 @@
+.list {
+	display: flex;
+	gap: 8px;
+	margin: 0 0 8px;
+	padding: 0;
+	list-style: none;
+}
+
+.item,
+.found {
+	border: 3px solid transparent;
+}
+
+.found {
+	border-color: limegreen;
+}
+
+.thumb {
+	width: 64px;
+	height: 64px;
+	display: block;
+}

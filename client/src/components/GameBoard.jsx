@@ -6,6 +6,7 @@ import { startGame, submitGuess } from "../api";
 import TargetBox from "./TargetBox";
 import CharacterMenu from "./CharacterMenu";
 import Marker from "./Marker";
+import TargetList from "./TargetList";
 import styles from "./GameBoard.module.css";
 import Timer from "./Timer";
 import ScoreModal from "./ScoreModal";
@@ -126,6 +127,7 @@ function GameBoard({ slug, onPlayAgain }) {
 	return (
 		<>
 			<Timer startTime={startTime} finalMs={finishedTime} />
+			<TargetList targets={game.targets} foundIds={foundIds} />
 			{feedback && <p role="status">{feedback}</p>}
 			{savedName && (
 				<>

@@ -168,6 +168,7 @@ describe("GameBoard: guessing", () => {
 		await user.click(screen.getByRole("button", { name: "yellow-cap" }));
 
 		expect(await screen.findByTestId("marker")).toBeInTheDocument();
+		expect(screen.getByAltText("yellow-cap (found)")).toBeInTheDocument();
 
 		await user.click(image);
 		expect(getMenuButton("yellow-cap")).not.toBeInTheDocument();
