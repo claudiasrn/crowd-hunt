@@ -64,6 +64,8 @@ export const createGame = [
 			select: {
 				id: true,
 				url: true,
+				width: true,
+				height: true,
 				characters: {
 					select: { id: true, name: true, thumbnail: true },
 				},
@@ -87,7 +89,12 @@ export const createGame = [
 
 		res.status(201).json({
 			gameId: game.id,
-			image: { id: image.id, url: image.url },
+			image: {
+				id: image.id,
+				url: image.url,
+				width: image.width,
+				height: image.height,
+			},
 			targets,
 		});
 	},

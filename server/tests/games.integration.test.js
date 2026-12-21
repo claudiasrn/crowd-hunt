@@ -78,7 +78,12 @@ describe("POST /games", () => {
 		const game = await startGame();
 
 		expect(game.gameId).toEqual(expect.any(String));
-		expect(game.image).toEqual({ id: image.id, url: "/images/test.jpg" });
+		expect(game.image).toEqual({
+			id: image.id,
+			url: "/images/test.jpg",
+			width: 1000,
+			height: 1000,
+		});
 		expect(game.targets).toHaveLength(3);
 		game.targets.forEach((t) => {
 			expect(t).not.toHaveProperty("x");

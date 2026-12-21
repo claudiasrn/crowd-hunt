@@ -25,7 +25,7 @@ beforeEach(() => {
 	getImages.mockResolvedValue({ images: [] });
 	startGame.mockResolvedValue({
 		gameId: "game-1",
-		image: { id: 1, url: "/images/test.jpg" },
+		image: { id: 1, url: "/images/test.jpg", width: 1000, height: 1000 },
 		targets: [],
 	});
 });

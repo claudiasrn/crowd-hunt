@@ -1,6 +1,11 @@
 .board {
-	--box-size: 200px;
 	position: relative;
+}
+
+/* Clips the box and markers to the image; the menu sits outside it */
+.frame {
+	position: relative;
+	overflow: hidden;
 }
 
 .image {

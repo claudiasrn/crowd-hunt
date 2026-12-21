@@ -1,9 +1,9 @@
 .marker {
 	position: absolute;
-	width: var(--box-size);
+	box-sizing: border-box;
 	aspect-ratio: 1;
 	transform: translate(-50%, -50%);
-	border: 3px solid limegreen;
+	border: 2px solid limegreen;
 	border-radius: 50%;
 	pointer-events: none;
 }

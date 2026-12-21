@@ -17,7 +17,7 @@ const IMAGE_ALT = "A large crowd of spectators at a race";
 
 const GAME = {
 	gameId: "game-1",
-	image: { id: 1, url: "/images/test.jpg" },
+	image: { id: 1, url: "/images/test.jpg", width: 1000, height: 1000 },
 	targets: [
 		{ id: 1, name: "yellow-cap", thumbnail: "/images/targets/yellow-cap.jpg" },
 		{ id: 2, name: "big-curls", thumbnail: "/images/targets/big-curls.jpg" },

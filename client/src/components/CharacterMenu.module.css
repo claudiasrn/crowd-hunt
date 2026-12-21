@@ -1,13 +1,16 @@
 .menu {
 	position: absolute;
+	z-index: 1;
 	margin: 0;
-	margin-left: calc(var(--box-size) / 2 + 8px);
 	padding: 0;
 	list-style: none;
-	transform: translateY(-50%);
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
+}
+
+.horizontal {
+	flex-direction: row;
 }
 
 .option {

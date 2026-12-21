@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router";
 import { getRelativeCoords } from "../utils/coords";
+import { HIT_DIAMETER_PX, MARKER_DIAMETER_PX, keepInside } from "../utils/overlay";
 import { startGame, submitGuess } from "../api";
 import TargetBox from "./TargetBox";
 import CharacterMenu from "./CharacterMenu";
@@ -115,6 +116,10 @@ function GameBoard({ slug, onPlayAgain }) {
 	if (error) return <p>Couldn't start the game: {error}</p>;
 	if (!game) return <p>Loading…</p>;
 
+	const boxSize = HIT_DIAMETER_PX / game.image.width;
+	const markerSize = MARKER_DIAMETER_PX / game.image.width;
+	// Only the drawing is moved; the guess still uses the exact click (target)
+	const box = target && keepInside(target.x, target.y, boxSize, game.image);
 	const foundIds = new Set(markers.map((m) => m.id));
 	const remainingTargets = game.targets.filter((t) => !foundIds.has(t.id));
 
@@ -136,25 +141,34 @@ function GameBoard({ slug, onPlayAgain }) {
 			)}
 
 			<div className={styles.board} ref={boardRef}>
-				<img
-					className={styles.image}
-					src={game.image.url}
-					alt="A large crowd of spectators at a race"
-					onClick={handleImageClick}
-				/>
-				{markers.map((m) => (
-					<Marker key={m.id} x={m.x} y={m.y} />
-				))}
+				<div className={styles.frame}>
+					<img
+						className={styles.image}
+						src={game.image.url}
+						alt="A large crowd of spectators at a race"
+						onClick={handleImageClick}
+					/>
+					{markers.map((m) => {
+						const position = keepInside(m.x, m.y, markerSize, game.image);
+						return (
+							<Marker
+								key={m.id}
+								x={position.x}
+								y={position.y}
+								size={markerSize}
+							/>
+						);
+					})}
+					{box && <TargetBox x={box.x} y={box.y} size={boxSize} />}
+				</div>
 				{target && (
-					<>
-						<TargetBox x={target.x} y={target.y} />
-						<CharacterMenu
-							x={target.x}
-							y={target.y}
-							targets={remainingTargets}
-							onSelect={handleSelect}
-						/>
-					</>
+					<CharacterMenu
+						x={box.x}
+						y={box.y}
+						boxSize={boxSize}
+						targets={remainingTargets}
+						onSelect={handleSelect}
+					/>
 				)}
 			</div>
 
