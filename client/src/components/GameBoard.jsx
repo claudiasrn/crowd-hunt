@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from "react";
-import { Link } from "react-router";
 import { getRelativeCoords } from "../utils/coords";
 import { HIT_DIAMETER_PX, MARKER_DIAMETER_PX, keepInside } from "../utils/overlay";
 import { startGame, submitGuess } from "../api";
@@ -10,8 +9,7 @@ import TargetList from "./TargetList";
 import styles from "./GameBoard.module.css";
 import Timer from "./Timer";
 import ScoreModal from "./ScoreModal";
-import { formatTime } from "../utils/formatTime";
-import Leaderboard from "./Leaderboard";
+import LeaderboardModal from "./LeaderboardModal";
 
 const FEEDBACK_MS = 2000;
 
@@ -129,19 +127,6 @@ function GameBoard({ slug, onPlayAgain }) {
 			<Timer startTime={startTime} finalMs={finishedTime} />
 			<TargetList targets={game.targets} foundIds={foundIds} />
 			{feedback && <p role="status">{feedback}</p>}
-			{savedName && (
-				<>
-					<p>
-						Saved {savedName}'s time of {formatTime(finishedTime)}
-					</p>
-					<Leaderboard imageId={game.image.id} currentGameId={game.gameId} />
-					<button type="button" onClick={onPlayAgain}>
-						Play again
-					</button>
-					<Link to="/">Choose another crowd</Link>
-				</>
-			)}
-
 			<div className={styles.board} ref={boardRef}>
 				<div className={styles.frame}>
 					<img
@@ -179,6 +164,14 @@ function GameBoard({ slug, onPlayAgain }) {
 					gameId={game.gameId}
 					timeMs={finishedTime}
 					onSubmitted={setSavedName}
+				/>
+			)}
+
+			{savedName && (
+				<LeaderboardModal
+					imageId={game.image.id}
+					gameId={game.gameId}
+					onPlayAgain={onPlayAgain}
 				/>
 			)}
 		</>
