@@ -4,7 +4,7 @@ import { pickRandom } from "../utils/pickRandom.js";
 import { isHit } from "../utils/isHit.js";
 
 const TARGET_COUNT = 3;
-const HIT_RADIUS_PX = 100;
+const HIT_RADIUS_PX = 50;
 const NAME_MAX_LENGTH = 20;
 
 function validate(req, res, next) {

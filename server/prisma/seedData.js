@@ -3,8 +3,8 @@ export const images = [
 		name: "Front Row",
 		slug: "front-row",
 		url: "/images/front-row.jpg",
-		width: 6016,
-		height: 4016,
+		width: 3000,
+		height: 2003,
 		characters: [
 			{ name: "yellow-cap", x: 0.254, y: 0.3309 },
 			{ name: "the-stare", x: 0.8426, y: 0.4218 },
@@ -20,8 +20,8 @@ export const images = [
 		name: "Grandstand",
 		slug: "grandstand",
 		url: "/images/grandstand.jpg",
-		width: 6016,
-		height: 4016,
+		width: 3000,
+		height: 2003,
 		characters: [
 			{ name: "hair-bun", x: 0.2485, y: 0.7475 },
 			{ name: "long-hair", x: 0.5243, y: 0.432 },
@@ -37,8 +37,8 @@ export const images = [
 		name: "Under the Lights",
 		slug: "under-the-lights",
 		url: "/images/under-the-lights.jpg",
-		width: 6016,
-		height: 4016,
+		width: 3000,
+		height: 2003,
 		characters: [
 			{ name: "heart-sunglasses", x: 0.1496, y: 0.7054 },
 			{ name: "side-glance", x: 0.3531, y: 0.5717 },

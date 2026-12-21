@@ -122,8 +122,8 @@ describe("POST /games/:id/guesses", () => {
 		const coords = coordsById.get(targetId);
 
 		const res = await guess(game.gameId, targetId, {
-			x: coords.x + 0.05,
-			y: coords.y - 0.05,
+			x: coords.x + 0.03,
+			y: coords.y - 0.03,
 		}).expect(200);
 
 		expect(res.body).toEqual({ correct: true, location: coords, finished: false });

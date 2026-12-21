@@ -1,7 +1,7 @@
-// Sizes are measured in pixels of the original photo, so they match the server.
-// The server accepts clicks within 100px of a character's center -> 200px box.
-export const HIT_DIAMETER_PX = 200;
-export const MARKER_DIAMETER_PX = 160;
+// Sizes are in pixels of the photo file (its width/height in the database), so they match the server.
+// The server accepts clicks within 50px of a character's center -> 100px box.
+export const HIT_DIAMETER_PX = 100;
+export const MARKER_DIAMETER_PX = 80;
 
 function clamp(value, min, max) {
 	return Math.min(Math.max(value, min), max);
