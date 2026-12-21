@@ -1,6 +1,7 @@
 export const images = [
 	{
 		name: "Front Row",
+		slug: "front-row",
 		url: "/images/front-row.jpg",
 		width: 6016,
 		height: 4016,
@@ -17,6 +18,7 @@ export const images = [
 	},
 	{
 		name: "Grandstand",
+		slug: "grandstand",
 		url: "/images/grandstand.jpg",
 		width: 6016,
 		height: 4016,
@@ -33,6 +35,7 @@ export const images = [
 	},
 	{
 		name: "Under the Lights",
+		slug: "under-the-lights",
 		url: "/images/under-the-lights.jpg",
 		width: 6016,
 		height: 4016,

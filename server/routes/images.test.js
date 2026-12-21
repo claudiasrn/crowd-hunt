@@ -28,8 +28,8 @@ beforeEach(() => {
 describe("GET /images", () => {
 	test("returns the images from the database", async () => {
 		const images = [
-			{ id: 1, name: "Front Row", url: "/images/front-row.jpg" },
-			{ id: 2, name: "Grandstand", url: "/images/grandstand.jpg" },
+			{ id: 1, name: "Front Row", slug: "front-row", url: "/images/front-row.jpg" },
+			{ id: 2, name: "Grandstand", slug: "grandstand", url: "/images/grandstand.jpg" },
 		];
 		prisma.image.findMany.mockResolvedValue(images);
 
@@ -44,7 +44,7 @@ describe("GET /images", () => {
 		await request(app).get("/images").expect(200);
 
 		expect(prisma.image.findMany).toHaveBeenCalledWith({
-			select: { id: true, name: true, url: true },
+			select: { id: true, name: true, slug: true, url: true },
 			orderBy: { id: "asc" },
 		});
 	});

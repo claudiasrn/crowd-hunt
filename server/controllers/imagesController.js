@@ -60,7 +60,7 @@ export const getScores = [
 
 export async function listImages(req, res) {
 	const images = await prisma.image.findMany({
-		select: { id: true, name: true, url: true },
+		select: { id: true, name: true, slug: true, url: true },
 		orderBy: { id: "asc" },
 	});
 

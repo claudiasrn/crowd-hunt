@@ -30,6 +30,7 @@ beforeEach(async () => {
 	image = await prisma.image.create({
 		data: {
 			name: "Test Image",
+			slug: "test-image",
 			url: "/images/test.jpg",
 			width: 1000,
 			height: 1000,
@@ -53,7 +54,7 @@ afterAll(async () => {
 async function startGame() {
 	const res = await request(app)
 		.post("/games")
-		.send({ imageId: image.id })
+		.send({ slug: "test-image" })
 		.expect(201);
 	return res.body;
 }
@@ -77,7 +78,7 @@ describe("POST /games", () => {
 		const game = await startGame();
 
 		expect(game.gameId).toEqual(expect.any(String));
-		expect(game.image.url).toBe("/images/test.jpg");
+		expect(game.image).toEqual({ id: image.id, url: "/images/test.jpg" });
 		expect(game.targets).toHaveLength(3);
 		game.targets.forEach((t) => {
 			expect(t).not.toHaveProperty("x");
@@ -91,7 +92,7 @@ describe("POST /games", () => {
 	test("returns 404 for an image that doesn't exist", async () => {
 		await request(app)
 			.post("/games")
-			.send({ imageId: image.id + 1000 })
+			.send({ slug: "does-not-exist" })
 			.expect(404);
 	});
 });
@@ -199,7 +200,7 @@ describe("GET /images", () => {
 		const res = await request(app).get("/images").expect(200);
 
 		expect(res.body.images).toEqual([
-			{ id: image.id, name: "Test Image", url: "/images/test.jpg" },
+			{ id: image.id, name: "Test Image", slug: "test-image", url: "/images/test.jpg" },
 		]);
 	});
 });

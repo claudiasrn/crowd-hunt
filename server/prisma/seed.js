@@ -11,6 +11,7 @@ async function main() {
 		await prisma.image.create({
 			data: {
 				name: image.name,
+				slug: image.slug,
 				url: image.url,
 				width: image.width,
 				height: image.height,

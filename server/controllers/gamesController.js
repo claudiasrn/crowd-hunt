@@ -20,10 +20,11 @@ function validate(req, res, next) {
 const validateGameId = param("id").isUUID().withMessage("Invalid game id");
 
 const validateCreateGame = [
-	body("imageId")
-		.isInt({ min: 1 })
-		.withMessage("imageId must be a positive integer")
-		.toInt(),
+	body("slug")
+		.isString()
+		.withMessage("slug must be a string")
+		.matches(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+		.withMessage("slug must be lowercase letters, digits and dashes"),
 ];
 
 const validateGuess = [
@@ -56,11 +57,12 @@ export const createGame = [
 	...validateCreateGame,
 	validate,
 	async (req, res) => {
-		const { imageId } = req.body;
+		const { slug } = req.body;
 
 		const image = await prisma.image.findUnique({
-			where: { id: imageId },
+			where: { slug },
 			select: {
+				id: true,
 				url: true,
 				characters: {
 					select: { id: true, name: true, thumbnail: true },
@@ -76,7 +78,7 @@ export const createGame = [
 
 		const game = await prisma.game.create({
 			data: {
-				imageId,
+				imageId: image.id,
 				targets: {
 					create: targets.map((t) => ({ characterId: t.id })),
 				},
@@ -85,7 +87,7 @@ export const createGame = [
 
 		res.status(201).json({
 			gameId: game.id,
-			image: { url: image.url },
+			image: { id: image.id, url: image.url },
 			targets,
 		});
 	},

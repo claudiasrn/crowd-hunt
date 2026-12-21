@@ -9,11 +9,15 @@ app.use("/games", gamesRouter);
 const VALID_UUID = "47b4d81b-2389-4979-a94c-619cf62669bd";
 
 describe("POST /games validation", () => {
-	test("rejects a non-integer imageId", async () => {
-		await request(app).post("/games").send({ imageId: "abc" }).expect(400);
+	test("rejects a slug that is not a string", async () => {
+		await request(app).post("/games").send({ slug: 123 }).expect(400);
 	});
 
-	test("rejects a missing imageId", async () => {
+	test("rejects a slug with invalid characters", async () => {
+		await request(app).post("/games").send({ slug: "Front Row" }).expect(400);
+	});
+
+	test("rejects a missing slug", async () => {
 		await request(app).post("/games").send({}).expect(400);
 	});
 });

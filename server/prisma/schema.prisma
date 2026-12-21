@@ -15,6 +15,7 @@ datasource db {
 model Image {
   id         Int         @id @default(autoincrement())
   name       String      @unique
+  slug       String      @unique
   url        String
   width      Int
   height     Int
